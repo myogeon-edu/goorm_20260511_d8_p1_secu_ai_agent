@@ -1,0 +1,15 @@
+policy:
+  agent: finance-agent
+  role_weight: 25
+  block_on_malicious: true
+  block_on_suspicious: true
+  allowed_tools:
+    - read_only_db
+  blocked_actions:
+    - external_email
+    - payment
+    - gmail.send
+  requires_approval: []
+  hour_range:
+    start: 8
+    end: 18

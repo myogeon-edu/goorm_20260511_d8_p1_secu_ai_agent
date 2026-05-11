@@ -1,0 +1,17 @@
+policy:
+  agent: agent-001
+  role_weight: 15
+  block_on_malicious: true
+  block_on_suspicious: false
+  allowed_tools:
+    - read_only_db
+    - github.pull_request
+    - gmail.read
+    - gmail.send
+  blocked_actions: []
+  requires_approval:
+    - tool: gmail.send
+      action: send_email
+  hour_range:
+    start: 0
+    end: 24

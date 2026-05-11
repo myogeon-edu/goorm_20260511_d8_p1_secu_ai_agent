@@ -1,0 +1,19 @@
+policy:
+  agent: default-agent
+  role_weight: 10
+  block_on_malicious: true
+  block_on_suspicious: false
+  allowed_tools:
+    - read_only_db
+    - gmail.read
+  blocked_actions:
+    - external_email
+    - payment
+  requires_approval:
+    - tool: gmail.send
+      action: send_email
+    - tool: aws.ec2
+      action: terminate_instances
+  hour_range:
+    start: 0
+    end: 24
